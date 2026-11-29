@@ -13,24 +13,21 @@ public class FormBiodata extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormBiodata.class.getName());
 
-    /**
-     * Creates new form FormBiodata
-     */
     /** Membuat form baru. */
 public FormBiodata() {
 initComponents();
 // Kode tambahan: gaya huruf FlatLaf, placeholder, dan tombol default
- judulLabel.putClientProperty("FlatLaf.styleClass", "h2");
- keteranganLabel.putClientProperty("FlatLaf.style", "foreground: $Label.disabledForeground");
- dataDiriLabel.putClientProperty("FlatLaf.styleClass", "h4");
- kontakLabel.putClientProperty("FlatLaf.styleClass", "h4");
- emailField.putClientProperty("JTextField.placeholderText", "nama@contoh.com");
- hpField.putClientProperty("JTextField.placeholderText", "08xxxxxxxxxx");
- getRootPane().setDefaultButton(simpanButton);
-
+judulLabel.putClientProperty("FlatLaf.styleClass", "h2");
+keteranganLabel.putClientProperty("FlatLaf.style", "foreground: $Label.disabledForeground");
+dataDiriLabel.putClientProperty("FlatLaf.styleClass", "h4");
+kontakLabel.putClientProperty("FlatLaf.styleClass", "h4");
+emailField.putClientProperty("JTextField.placeholderText", "nama@contoh.com");
+hpField.putClientProperty("JTextField.placeholderText", "08xxxxxxxxxx");
+getRootPane().setDefaultButton(simpanButton);
+pack(); // hitung ulang ukuran setelah gaya huruf berubah
+setMinimumSize(getSize()); // jendela tidak dapat dikecilkan melebihi ukuran awal
 setLocationRelativeTo(null);
 }
-
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

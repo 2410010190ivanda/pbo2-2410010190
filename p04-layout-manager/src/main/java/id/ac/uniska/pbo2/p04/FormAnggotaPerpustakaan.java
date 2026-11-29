@@ -81,6 +81,7 @@ public class FormAnggotaPerpustakaan extends javax.swing.JFrame {
 
         isiPanel.setLayout(new java.awt.BorderLayout(8, 8));
 
+        formPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 16, 8, 16));
         formPanel.setLayout(new java.awt.GridBagLayout());
 
         namaLabel.setLabelFor(namaField);
@@ -249,6 +250,8 @@ public class FormAnggotaPerpustakaan extends javax.swing.JFrame {
 
         isiPanel.add(formPanel, java.awt.BorderLayout.CENTER);
 
+        getContentPane().add(isiPanel, java.awt.BorderLayout.CENTER);
+
         tombolPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 16, 16, 16));
         tombolPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 8, 0));
 
@@ -258,9 +261,7 @@ public class FormAnggotaPerpustakaan extends javax.swing.JFrame {
         daftarButton.setText("Daftar");
         tombolPanel.add(daftarButton);
 
-        isiPanel.add(tombolPanel, java.awt.BorderLayout.PAGE_END);
-
-        getContentPane().add(isiPanel, java.awt.BorderLayout.CENTER);
+        getContentPane().add(tombolPanel, java.awt.BorderLayout.PAGE_END);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents

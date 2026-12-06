@@ -9,24 +9,29 @@ package id.ac.uniska.pbo2.siperpus.view;
  * @author ivanda
  */
 public class JendelaBuku extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(JendelaBuku.class.getName());
 
     /**
      * Creates new form jendelaBuku
      */
-    /** Membuat jendela baru dengan judul tertentu. */ 
-public JendelaBuku(String judul) { 
-    initComponents(); 
-    setTitle(judul); 
-    setSize(900, 520); 
-    setLocationRelativeTo(null); 
-}
-/** Panel buku di dalam jendela, dipakai BukuController untuk memasang listener. */
-public PanelBuku getBukuPanel() {
-    return bukuPanel;
-}
+    /**
+     * Membuat jendela baru dengan judul tertentu.
+     */
+    public JendelaBuku(String judul) {
+        initComponents();
+        setTitle(judul);
+        setSize(900, 520);
+        setLocationRelativeTo(null);
+    }
 
+    /**
+     * Panel buku di dalam jendela, dipakai BukuController untuk memasang
+     * listener.
+     */
+    public PanelBuku getBukuPanel() {
+        return bukuPanel;
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -48,7 +53,6 @@ public PanelBuku getBukuPanel() {
     /**
      * @param args the command line arguments
      */
-    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private id.ac.uniska.pbo2.siperpus.view.PanelBuku bukuPanel;

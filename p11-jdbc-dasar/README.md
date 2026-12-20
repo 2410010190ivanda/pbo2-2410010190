@@ -2,7 +2,7 @@
 
 <img width="960" height="600" alt="screenshot bagian crudanggota" src="https://github.com/user-attachments/assets/a685982d-5ba9-4ce6-9314-11ff6c6f1937" />
 
-jawaban eksperimen praktikum 6
+**Jawaban eksperimen praktikum 6**
 
 1. Koneksi database akan gagal karena server MySQL sedang tidak berjalan.
 2. java.io.FileNotFoundException

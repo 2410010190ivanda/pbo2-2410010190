@@ -1,0 +1,170 @@
+package id.ac.uniska.pbo2.siperpus.view;
+
+import id.ac.uniska.pbo2.siperpus.model.Anggota;
+import java.util.List;
+import javax.swing.JButton;
+import javax.swing.JOptionPane;
+import javax.swing.JTextField;
+import javax.swing.ListSelectionModel;
+import javax.swing.SwingUtilities;
+
+public class PanelAnggota extends javax.swing.JPanel {
+
+    private final AnggotaTableModel model = new AnggotaTableModel();
+
+    public PanelAnggota() {
+        initComponents();
+
+        cariField.putClientProperty("JTextField.placeholderText", "NPM atau nama");
+        anggotaTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        anggotaTable.getColumnModel().getColumn(1).setPreferredWidth(200);
+        anggotaTable.getColumnModel().getColumn(2).setPreferredWidth(180);
+        anggotaTable.getColumnModel().getColumn(3).setPreferredWidth(200);
+
+        anggotaTable.getSelectionModel().addListSelectionListener(e -> perbaruiTombol());
+        perbaruiTombol();
+    }
+
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        atasPanel = new javax.swing.JPanel();
+        tombolPanel = new javax.swing.JPanel();
+        tambahButton = new javax.swing.JButton();
+        ubahButton = new javax.swing.JButton();
+        hapusButton = new javax.swing.JButton();
+        cariPanel = new javax.swing.JPanel();
+        cariField = new javax.swing.JTextField();
+        cariButton = new javax.swing.JButton();
+        tabelPanel = new javax.swing.JPanel();
+        tabelScroll = new javax.swing.JScrollPane();
+        anggotaTable = new javax.swing.JTable();
+        statusLabel = new javax.swing.JLabel();
+
+        setBorder(javax.swing.BorderFactory.createEmptyBorder(12, 12, 12, 12));
+        setLayout(new java.awt.BorderLayout(0, 8));
+
+        atasPanel.setLayout(new java.awt.BorderLayout(8, 0));
+
+        tombolPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 8, 0));
+
+        tambahButton.setText("Tambah");
+        tombolPanel.add(tambahButton);
+
+        ubahButton.setText("Ubah");
+        tombolPanel.add(ubahButton);
+
+        hapusButton.setText("Hapus");
+        tombolPanel.add(hapusButton);
+
+        atasPanel.add(tombolPanel, java.awt.BorderLayout.LINE_START);
+
+        cariPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 8, 0));
+
+        cariField.setColumns(18);
+        cariPanel.add(cariField);
+
+        cariButton.setText("Cari");
+        cariPanel.add(cariButton);
+
+        atasPanel.add(cariPanel, java.awt.BorderLayout.LINE_END);
+
+        add(atasPanel, java.awt.BorderLayout.PAGE_START);
+
+        tabelPanel.setLayout(new java.awt.BorderLayout(0, 8));
+
+        anggotaTable.setModel(model);
+        anggotaTable.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                anggotaTableMouseClicked(evt);
+            }
+        });
+        tabelScroll.setViewportView(anggotaTable);
+
+        tabelPanel.add(tabelScroll, java.awt.BorderLayout.CENTER);
+        tabelPanel.add(statusLabel, java.awt.BorderLayout.PAGE_END);
+
+        add(tabelPanel, java.awt.BorderLayout.CENTER);
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void anggotaTableMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_anggotaTableMouseClicked
+        if (evt.getClickCount() == 2 && anggotaTable.getSelectedRow() >= 0) {
+            ubahButton.doClick();
+        }
+    }//GEN-LAST:event_anggotaTableMouseClicked
+
+    public JButton getTambahButton() {
+        return tambahButton;
+    }
+
+    public JButton getUbahButton() {
+        return ubahButton;
+    }
+
+    public JButton getHapusButton() {
+        return hapusButton;
+    }
+
+    public JButton getCariButton() {
+        return cariButton;
+    }
+
+    public JTextField getCariField() {
+        return cariField;
+    }
+
+    public String getKataKunci() {
+        return cariField.getText().trim();
+    }
+
+    public void tampilkanData(List<Anggota> data) {
+        model.setData(data);
+        statusLabel.setText("Menampilkan " + data.size() + " anggota");
+        perbaruiTombol();
+    }
+
+    public Anggota getAnggotaTerpilih() {
+        int baris = anggotaTable.getSelectedRow();
+        return baris < 0 ? null : model.get(anggotaTable.convertRowIndexToModel(baris));
+    }
+
+    public Anggota tampilkanDialog(String judul, Anggota awal) {
+        return new DialogAnggota(SwingUtilities.getWindowAncestor(this), judul, awal).tampilkan();
+    }
+
+    public void tampilkanInfo(String pesan) {
+        statusLabel.setText(pesan);
+    }
+
+    public void tampilkanKesalahan(String pesan) {
+        JOptionPane.showMessageDialog(this, pesan, "Tidak Dapat Diproses",
+                JOptionPane.ERROR_MESSAGE);
+    }
+
+    public boolean konfirmasi(String pertanyaan) {
+        return JOptionPane.showConfirmDialog(this, pertanyaan, "Konfirmasi",
+                JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE) == JOptionPane.YES_OPTION;
+    }
+
+    private void perbaruiTombol() {
+        boolean adaPilihan = anggotaTable.getSelectedRow() >= 0;
+        ubahButton.setEnabled(adaPilihan);
+        hapusButton.setEnabled(adaPilihan);
+    }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JTable anggotaTable;
+    private javax.swing.JPanel atasPanel;
+    private javax.swing.JButton cariButton;
+    private javax.swing.JTextField cariField;
+    private javax.swing.JPanel cariPanel;
+    private javax.swing.JButton hapusButton;
+    private javax.swing.JLabel statusLabel;
+    private javax.swing.JPanel tabelPanel;
+    private javax.swing.JScrollPane tabelScroll;
+    private javax.swing.JButton tambahButton;
+    private javax.swing.JPanel tombolPanel;
+    private javax.swing.JButton ubahButton;
+    // End of variables declaration//GEN-END:variables
+}

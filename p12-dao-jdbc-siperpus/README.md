@@ -5,3 +5,4 @@
 3. Aplikasi tidak berhenti, tapi muncul pesan "Data buku gagal dibaca." diikuti detail error Communications link failure.
 4. Karena setiap klik tombol Cari, aplikasi mengambil ulang data langsung dari MySQL, bukan dari data lama di memori.
 5. Masih berjalan normal, karena BukuDaoMemori cuma memakai data di memori dan tidak butuh koneksi ke MySQL sama sekali.
+
